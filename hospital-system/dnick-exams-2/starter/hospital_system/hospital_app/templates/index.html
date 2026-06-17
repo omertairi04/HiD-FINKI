@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="container">
+        <div class="row">
+            {% for doctor in doctors %}
+                <div class="card col-4">
+                    <img src="{{doctor.image.url}}" class="card-img-top" alt="...">
+                      <div class="card-body">
+                        <h5 class="card-title">{{doctor.first_name}} {{ doctor.last_name }}</h5>
+                          <p class="card-text">{{ doctor.speciality }}</p>
+                        <p class="card-text">Institution: {{ doctor.institution }}</p>
+                          <p class="card-text">Email: {{ doctor.email }}</p>
+                          <p class="card-text">Phone: {{ doctor.phone_number }}</p>
+
+                        <a href="{% url 'details' doctor.id %}" class="btn btn-primary">Details</a>
+                      </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

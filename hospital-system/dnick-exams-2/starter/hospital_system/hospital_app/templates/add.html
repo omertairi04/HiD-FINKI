@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Appointment</title>
+</head>
+<body>
+
+<form method="POST" action="{% url 'create_examination' doctor.id %}">
+    {% csrf_token %}
+    <div>
+        <label>Description:</label>
+        <textarea name="description" style="width: 100%; height: 100px;"></textarea>
+    </div>
+    <div>
+        <label>Status:</label>
+        <input type="text" name="status" value="Scheduled" style="width: 100%;">
+    </div>
+    <div>
+        <label>Datetime:</label>
+        <input type="datetime-local" name="datetime" style="width: 100%;">
+    </div>
+    <div>
+        <label>Note:</label>
+        <textarea name="note" style="width: 100%; height: 100px;"></textarea>
+    </div>
+    <div>
+        <label>Patient:</label>
+        <select name="patient" style="width: 100%;">
+            {% for patient in patients %}
+            <option value="{{ patient.id }}">{{ patient.first_name }} {{ patient.last_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit">Create Appointment</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ doctor.first_name }} {{ doctor.last_name }}</title>
+</head>
+<body>
+
+<!-- Doctor Header -->
+<div style="background-color: #2e7d5e; color: white; text-align: center; padding: 40px;">
+    <h1>Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h1>
+    <p>Specialty: {{ doctor.speciality }} | Institution: {{ doctor.institution }}</p>
+    <p>Email: {{ doctor.email }} | Phone: {{ doctor.phone_number }}</p>
+</div>
+
+<!-- Appointments Overview -->
+<div style="margin: 40px auto; max-width: 900px;">
+    <h2 style="text-align: center;">Appointments Overview</h2>
+    <div style="display: flex; gap: 20px;">
+
+        <!-- Past -->
+        <div style="flex: 1;">
+            <h4 style="text-align: center;">Past Appointments</h4>
+            {% for exam in past %}
+            <div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 10px;">
+                <strong>{{ exam.speciality }}</strong>
+                <p>{{ exam.description }}</p>
+                <p style="color: gray;">Date: {{ exam.datetime }}</p>
+                <p>Patient: {{ exam.patient.first_name }} {{ exam.patient.last_name }}</p>
+            </div>
+            {% empty %}
+            <p>No past appointments.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Today -->
+        <div style="flex: 1;">
+            <h4 style="text-align: center;">Today's Appointments</h4>
+            {% for exam in todays %}
+            <div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 10px;">
+                <strong>{{ exam.speciality }}</strong>
+                <p>{{ exam.description }}</p>
+                <p style="color: gray;">Time: {{ exam.datetime|time }}</p>
+                <p>Patient: {{ exam.patient.first_name }} {{ exam.patient.last_name }}</p>
+            </div>
+            {% empty %}
+            <p>No appointments today.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Future -->
+        <div style="flex: 1;">
+            <h4 style="text-align: center;">Future Appointments</h4>
+            {% for exam in future %}
+            <div style="border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 10px;">
+                <strong>{{ exam.speciality }}</strong>
+                <p>{{ exam.description }}</p>
+                <p style="color: gray;">Scheduled for: {{ exam.datetime }}</p>
+                <p>Patient: {{ exam.patient.first_name }} {{ exam.patient.last_name }}</p>
+            </div>
+            {% empty %}
+            <p>No future appointments.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+<!-- Add New Appointment Form -->
+<div style="max-width: 500px; margin: 40px auto;">
+    <h2 style="text-align: center;">Add a New Appointment</h2>
+    {% include "add.html" %}
+</div>
+
+</body>
+</html>
